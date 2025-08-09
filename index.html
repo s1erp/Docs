@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação Interativa da API</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate Gray with Teal accents -->
+    <!-- Application Structure Plan: A single-page application with a linear structure, where all API endpoints are listed one after the other. The navigation links in the header have been removed to create a simple, long-scrolling page that is ideal for printing or saving to a PDF, ensuring no content is hidden. All details, including request/response examples and parameter tables, are fully restored for maximum completeness and clarity. -->
+    <!-- Visualization & Content Choices: The primary goal is to clearly present API endpoints. Instead of charts, which are not relevant here, the information is organized using structured HTML and styled with Tailwind CSS. Key information is presented in tables for parameters and styled code blocks for JSON examples, which is a standard and effective practice for API documentation. HTTP methods are visually distinguished using colored badges for quick identification. This approach focuses on clarity, organization, and a static presentation for easy printing. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .method-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.375rem;
+            text-transform: uppercase;
+        }
+        .method-post { background-color: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+        .method-get { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
+        .method-put { background-color: #fefce8; color: #854d0e; border: 1px solid #fde047; }
+        .method-delete { background-color: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+        @media print {
+            body {
+                background-color: #fff;
+            }
+            .space-y-16 > section {
+                page-break-inside: avoid;
+            }
+            .bg-white {
+                box-shadow: none;
+                border: none;
+            }
+            h1, h2 {
+                page-break-after: avoid;
+            }
+            .code-block {
+                page-break-inside: avoid;
+            }
+            .grid {
+                display: block;
+            }
+            .grid > div {
+                margin-bottom: 1rem;
+            }
+            table {
+                page-break-inside: auto;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="space-y-16">
+
+            <section id="introducao">
+                <h1 class="text-3xl font-bold text-slate-800 mb-4">Documentação da API Rest</h1>
+                <p class="text-lg text-slate-600">Este documento descreve os endpoints disponíveis, seus métodos, parâmetros e exemplos de uso.</p>
+            </section>
+
+            <section id="autenticacao">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">1. Autenticação</h2>
+                <p class="text-slate-600 mb-6">Para utilizar os endpoints que requerem autenticação, é necessário primeiro obter um token JWT. Envie uma requisição POST para `/auth/login` com suas credenciais para receber um token de acesso, que deverá ser incluído no cabeçalho `Authorization` das requisições subsequentes como `Bearer <token>`.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="method-tag method-post">POST</span>
+                        <span class="font-mono text-slate-800 font-semibold">/auth/login</span>
+                    </div>
+                    <p class="text-slate-600 mb-6">Autentica um usuário com suas credenciais e retorna um token de acesso.</p>
+                    
+                    <h4 class="font-semibold text-slate-800 mb-2">Corpo da Requisição</h4>
+                    <div class="table-container">
+                        <table class="w-full border border-slate-200 rounded-md">
+                            <thead class="bg-slate-50">
+                                <tr>
+                                    <th class="p-3 text-left text-sm font-semibold text-slate-600">Parâmetro</th>
+                                    <th class="p-3 text-left text-sm font-semibold text-slate-600">Tipo</th>
+                                    <th class="p-3 text-left text-sm font-semibold text-slate-600">Descrição</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr>
+                                    <td class="p-3 font-mono text-sm">login</td>
+                                    <td class="p-3 text-sm">string</td>
+                                    <td class="p-3 text-sm">Nome de usuário.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono text-sm">password</td>
+                                    <td class="p-3 text-sm">string</td>
+                                    <td class="p-3 text-sm">Senha do usuário.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                            <div class="code-block">
+{
+  "login": "admin",
+  "password": "senha"
+}
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Resposta</h4>
+                            <div id="auth-response" class="code-block">
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOi..."
+}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="clientes">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">2. Clientes</h2>
+                <p class="text-slate-600 mb-6">Esta seção detalha as operações de CRUD (Criar, Ler, Atualizar, Deletar) para o recurso de Clientes.</p>
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-8">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-post">POST</span>
+                            <span class="font-mono text-slate-800 font-semibold">/clientes/insert</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Cria um novo cliente ou fornecedor no sistema. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Corpo da Requisição</h4>
+                        <div class="table-container">
+                            <table class="w-full border border-slate-200 rounded-md">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Parâmetro</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Tipo</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigoFilial</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da filial.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">idIntegracao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">ID de integração do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">tipo</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Tipo de cliente. Valores permitidos: `CLIENTE`, `FORNECEDOR`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">tipoPessoa</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Tipo de pessoa. Valores permitidos: `JURÍDICA`, `FÍSICA`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">razao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Razão social do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">nomeFantasia</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Nome fantasia do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">cidade</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Cidade do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">estado</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Estado do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">telefone</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Telefone de contato do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">cnpj</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">CNPJ do cliente. Obrigatório se `tipoPessoa` for `JURÍDICA`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">cpf</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">CPF do cliente. Obrigatório se `tipoPessoa` for `FÍSICA`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">inscricaoEstadual</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Inscrição Estadual do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">contato</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Nome do contato (pode ser `null`).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">email</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Endereço de e-mail do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">endereco</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Endereço do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">numero</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Número do endereço.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">bairro</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Bairro do endereço.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 text-sm">cep</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">CEP do endereço.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 text-sm">pais</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">País do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 text-sm">observacoes</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Observações adicionais sobre o cliente (pode ser `null`).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                         <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                                <div class="code-block">
+{		
+  "codigoFilial": 1,
+  "idIntegracao": "1233",
+  "tipo": "CLIENTE",
+  "tipoPessoa": "JURÍDICA",
+  "razao": "S1 TECNOLOGIA",
+  "nomeFantasia": "S1 TECNOLOGIA",
+  "cidade": "MARINGÁ",
+  "estado": "PR",
+  "telefone": "44 3026-2890",
+  "cnpj": "00.000.000/0001-00",
+  "inscricaoEstadual": "000000000",
+  "contato": null,
+  "email": "luiz@s1tecnologia.com.br",
+  "endereco": "Rua Santos Dumont",
+  "numero": "2314",
+  "bairro": "Centro",
+  "cep": "87040-630",
+  "pais": "BRASIL",
+  "observacoes": "Teste Api"
+}
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Resposta (201 Created)</h4>
+                                <div class="code-block">
+{
+  "mensagem": "Cliente cadastrado com sucesso!",
+  "cliente": {
+    "codigo": 15776,
+    "codigoFilial": 1,
+    "idIntegracao": "1233",
+    "razao": "S1 TECNOLOGIA",
+    "nomefantasia": "S1 TECNOLOGIA",
+    "tipo": "CLIENTE",
+    "pesfisoujur": "JURÍDICA",
+    "cnpj": "00.000.000/0001-00",
+    "inscest": "000000000",
+    "rua": "Rua Santos Dumont",
+    "numero": "2314",
+    "complemento": null,
+    "bairro": "Centro",
+    "codigoPais": 1,
+    "codigoMunicipios": 2960,
+    "cep": "87040-630",
+    "fone": "44 3026-2890",
+    "email": "luiz@s1tecnologia.com.br",
+    "ativo": "SIM",
+    "dataCadastro": "2025-08-08",
+    "observacoes": "Teste Api"
+  }
+}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-200 my-8">
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-put">PUT</span>
+                            <span class="font-mono text-slate-800 font-semibold">/clientes/update</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Atualiza um cliente existente. É obrigatório enviar o `codigo` ou `idIntegracao` no corpo da requisição para identificar o registro. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Parâmetros da Requisição</h4>
+                         <div class="table-container">
+                            <table class="w-full border border-slate-200 rounded-md">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Parâmetro</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Tipo</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigo</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código interno do cliente. **Obrigatório se `idIntegracao` não for fornecido.**</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">idIntegracao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">ID de integração do cliente. **Obrigatório se `codigo` não for fornecido.**</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigoFilial</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da filial.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">tipo</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Tipo de cliente. Valores permitidos: `CLIENTE`, `FORNECEDOR`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">tipoPessoa</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Tipo de pessoa. Valores permitidos: `JURÍDICA`, `FÍSICA`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">razao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Razão social do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">nomeFantasia</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Nome fantasia do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">cidade</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Cidade do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">estado</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Estado do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">telefone</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Telefone de contato do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">cnpj</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">CNPJ do cliente. Obrigatório se `tipoPessoa` for `JURÍDICA`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">cpf</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">CPF do cliente. Obrigatório se `tipoPessoa` for `FÍSICA`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">inscricaoEstadual</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Inscrição Estadual do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">contato</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Nome do contato (pode ser `null`).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">email</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Endereço de e-mail do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">endereco</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Endereço do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">numero</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Número do endereço.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">bairro</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Bairro do endereço.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 text-sm">cep</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">CEP do endereço.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 text-sm">pais</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">País do cliente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 text-sm">observacoes</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Observações adicionais sobre o cliente (pode ser `null`).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                             <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                                <div class="code-block">
+{
+  "idIntegracao": "1233",
+  "razao": "S1 TECNOLOGIA LTDA",
+  "email": "contato@s1tecnologia.com.br",
+  "endereco": "Rua Santos Dumont",
+  "numero": "2314",
+  "bairro": "Centro",
+  "cep": "87040-630",
+  "pais": "BRASIL",
+  "observacoes": "Atualizado via API"
+}
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Resposta (200 OK)</h4>
+                                <div class="code-block">
+{
+  "mensagem": "Cliente atualizado com sucesso!",
+  "cliente": {
+    "codigo": 15776,
+    "codigoFilial": 1,
+    "idIntegracao": "1233",
+    "razao": "S1 TECNOLOGIA LTDA",
+    "nomefantasia": "S1 TECNOLOGIA NOVA",
+    "tipo": "CLIENTE",
+    "pesfisoujur": "JURÍDICA",
+    "cnpj": "00.000.000/0001-00",
+    "inscest": "000000000",
+    "rua": "Rua Santos Dumont",
+    "numero": "2314",
+    "complemento": null,
+    "bairro": "Centro",
+    "codigoPais": 1,
+    "codigoMunicipios": 2960,
+    "cep": "87040-630",
+    "fone": "44 9999-9999",
+    "email": "luiz.santos@s1tecnologia.com.br",
+    "ativo": "SIM",
+    "dataCadastro": "2025-08-08",
+    "observacoes": "Atualizado via API"
+  }
+}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-200 my-8">
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-get">GET</span>
+                            <span class="font-mono text-slate-800 font-semibold">/clientes/list/{codigo}</span>
+                        </div>
+                        <p class="text-slate-600">Consulta um cliente pelo seu código interno. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                        <div class="code-block">
+GET http://localhost:8096/clientes/list/15776
+                        </div>
+                         <h4 class="font-semibold text-slate-800 my-2">Exemplo de Resposta (200 OK)</h4>
+                        <div class="code-block">
+{
+  "codigo": 15776,
+  "codigoFilial": 1,
+  "idIntegracao": "1233",
+  "razao": "S1 TECNOLOGIA LTDA",
+  "nomefantasia": "S1 TECNOLOGIA NOVA",
+  "tipo": "CLIENTE",
+  "pesfisoujur": "JURÍDICA",
+  "cnpj": "00.000.000/0001-00",
+  "inscest": "000000000",
+  "rua": "Rua Santos Dumont",
+  "numero": "2314",
+  "complemento": null,
+  "bairro": "Centro",
+  "codigoPais": 1,
+  "codigoMunicipios": 2960,
+  "cep": "87040-630",
+  "fone": "44 9999-9999",
+  "email": "luiz.santos@s1tecnologia.com.br",
+  "ativo": "SIM",
+  "dataCadastro": "2025-08-08",
+  "observacoes": "Atualizado via API"
+}
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200 my-8">
+                     <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-get">GET</span>
+                            <span class="font-mono text-slate-800 font-semibold">/clientes/list/integracao/{idIntegracao}</span>
+                        </div>
+                        <p class="text-slate-600">Consulta um cliente pelo seu ID de integração. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                        <div class="code-block">
+GET http://localhost:8096/clientes/list/integracao/1233
+                        </div>
+                         <h4 class="font-semibold text-slate-800 my-2">Exemplo de Resposta (200 OK)</h4>
+                        <div class="code-block">
+{
+  "codigo": 15776,
+  "codigoFilial": 1,
+  "idIntegracao": "1233",
+  "razao": "S1 TECNOLOGIA LTDA",
+  "nomefantasia": "S1 TECNOLOGIA NOVA",
+  "tipo": "CLIENTE",
+  "pesfisoujur": "JURÍDICA",
+  "cnpj": "00.000.000/0001-00",
+  "inscest": "000000000",
+  "rua": "Rua Santos Dumont",
+  "numero": "2314",
+  "complemento": null,
+  "bairro": "Centro",
+  "codigoPais": 1,
+  "codigoMunicipios": 2960,
+  "cep": "87040-630",
+  "fone": "44 9999-9999",
+  "email": "luiz.santos@s1tecnologia.com.br",
+  "ativo": "SIM",
+  "dataCadastro": "2025-08-08",
+    "observacoes": "Atualizado via API"
+}
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200 my-8">
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-delete">DELETE</span>
+                            <span class="font-mono text-slate-800 font-semibold">/clientes/delete/{codigo}</span>
+                        </div>
+                        <p class="text-slate-600">Exclui um cliente pelo seu código interno. Retorna `204 No Content` em caso de sucesso. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                        <div class="code-block">
+DELETE http://localhost:8096/clientes/delete/15776
+                        </div>
+                    </div>
+                     <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-delete">DELETE</span>
+                            <span class="font-mono text-slate-800 font-semibold">/clientes/delete/integracao/{idIntegracao}</span>
+                        </div>
+                        <p class="text-slate-600">Exclui um cliente pelo seu ID de integração. Retorna `204 No Content` em caso de sucesso. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                        <div class="code-block">
+DELETE http://localhost:8096/clientes/delete/integracao/1233
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lancamentos">
+                 <h2 class="text-2xl font-bold text-slate-800 mb-2">3. Lançamentos Financeiros</h2>
+                <p class="text-slate-600 mb-6">Esta seção abrange as operações para criar, atualizar e deletar lançamentos financeiros. A API suporta a criação de múltiplos lançamentos em uma única requisição (em lote).</p>
+                 <div class="bg-white rounded-lg shadow-sm border border-slate-200 p-6 space-y-8">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-post">POST</span>
+                            <span class="font-mono text-slate-800 font-semibold">/lancamentos/insert</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Cria um ou mais lançamentos financeiros. Para criar em lote, envie um array de objetos de lançamento. Este endpoint requer autenticação.</p>
+                         <h4 class="font-semibold text-slate-800 mb-2">Parâmetros da Requisição</h4>
+                         <div class="table-container">
+                            <table class="w-full border border-slate-200 rounded-md">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Parâmetro</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Tipo</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codcoligada</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da coligada. (Pode ser predefinido pela API).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codfilial</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da filial. (Pode ser predefinido pela API).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigoUsuarioInclusao</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código do usuário que está incluindo o lançamento. (Pode ser predefinido pela API).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codtipodoc</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código do tipo de documento. (Pode ser predefinido pela API).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigoClienteFornecedor</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">O código do cliente ou fornecedor obtido no cadastro.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">centrocusto</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Centro de custo. (Pode ser predefinido pela API).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">eventofinanceiro</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Evento financeiro. (Pode ser predefinido pela API).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codconta</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da conta.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codmoeda</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da moeda.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigoTipopagamento</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código do tipo de pagamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">idIntegracao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">ID de integração do lançamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">numerodocumento</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Número do documento (ex: nota fiscal).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">nummov</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Número do movimento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">pagrec</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Tipo de lançamento. Ex: `A Receber`, `A Pagar`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">valororiginal</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Valor original do lançamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">valorprevisto</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Valor previsto do lançamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">valor</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Valor do lançamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">valorAberto</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Valor ainda em aberto.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">dataCompetencia</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Data de competência do lançamento no formato `YYYY-MM-DD`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">dataprevisao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Data de previsão de pagamento/recebimento no formato `YYYY-MM-DD`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">datavencimento</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Data de vencimento do lançamento no formato `YYYY-MM-DD`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">boletoItau</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Indica se é boleto do Itaú. Valores permitidos: `Sim`, `Não`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">bloqueado</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Indica se o lançamento está bloqueado. Valores permitidos: `SIM`, `NÃO`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">status</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Status do lançamento. Ex: `ABERTO`.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                         </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição (Inserção em Lote)</h4>
+                                <div class="code-block">
+[
+	{
+		"codcoligada": 1,
+		"codfilial": 1,
+		"codigoUsuarioInclusao": 138,
+		"codtipodoc": 1,
+		"codigoClienteFornecedor": 10005,
+		"centrocusto": 75,
+		"eventofinanceiro": 31,
+		"codconta": 1,
+		"codmoeda": 2,
+		"codigoTipopagamento": 4,	
+		"idIntegracao": "xdw7",
+		"numerodocumento": "DOC-20250726-001",
+		"nummov": "MOV-REC001",
+		"pagrec": "A Receber",
+		"valororiginal": 1500.75,
+		"valorprevisto": 1500.75,
+		"valor": 1500.75,
+		"valorAberto": 1500.75,	
+		"dataCompetencia": "2025-07-01",
+		"dataprevisao": "2025-07-30",
+		"datavencimento": "2025-07-30",
+		"boletoItau": "Não",
+		"bloqueado": "NÃO",
+		"status": "ABERTO"
+	},
+	{
+		"codcoligada": 1,
+		"codfilial": 1,
+		"codigoUsuarioInclusao": 138,
+		"codtipodoc": 1,
+		"codigoClienteFornecedor": 10005,
+		"centrocusto": 75,
+		"eventofinanceiro": 31,
+		"codconta": 1,
+		"codmoeda": 2,
+		"codigoTipopagamento": 4,	
+		"idIntegracao": "xdw7w",
+		"numerodocumento": "DOC-20250726-001",
+		"nummov": "MOV-REC002",
+		"pagrec": "A Receber",
+		"valororiginal": 100.75,
+		"valorprevisto": 100.75,
+		"valor": 100.75,
+		"valorAberto": 100.75,	
+		"dataCompetencia": "2025-07-01",
+		"dataprevisao": "2025-07-30",
+		"datavencimento": "2025-07-30",
+		"boletoItau": "Não",
+		"bloqueado": "NÃO",
+		"status": "ABERTO"
+	}
+]
+                        </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Resposta (201 Created)</h4>
+                                <div class="code-block">
+{
+  "mensagem": "Lançamentos cadastrados com sucesso!",
+  "lancamentos": [
+    {
+      "codigo": 8792,
+      "codigoClienteFornecedor": 10005,
+      "idIntegracao": "xdw7",
+      "valor": 1500.75,
+      "dataVencimento": "2025-07-30",
+      "descricao": "Venda de produto",
+      "documento": "DOC-20250726-001",
+      "dataCadastro": "2025-08-08",
+      "status": "ABERTO"
+    },
+    {
+      "codigo": 8793,
+      "codigoClienteFornecedor": 10005,
+      "idIntegracao": "xdw7w",
+      "valor": 100.75,
+      "dataVencimento": "2025-07-30",
+      "descricao": "Venda de produto",
+      "documento": "DOC-20250726-001",
+      "dataCadastro": "2025-08-08",
+      "status": "ABERTO"
+    }
+  ]
+}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-200 my-8">
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-put">PUT</span>
+                            <span class="font-mono text-slate-800 font-semibold">/lancamentos/update</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Atualiza um lançamento financeiro existente. É necessário fornecer o `codigo` ou o `idIntegracao` para identificar qual lançamento deve ser atualizado. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Parâmetros da Requisição</h4>
+                         <div class="table-container">
+                            <table class="w-full border border-slate-200 rounded-md">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Parâmetro</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Tipo</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigo</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código interno do lançamento. **Obrigatório se `idIntegracao` não for fornecido.**</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">idIntegracao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">ID de integração do lançamento. **Obrigatório se `codigo` não for fornecido.**</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codcoligada</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da coligada.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codfilial</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da filial.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigoUsuarioInclusao</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código do usuário que está incluindo o lançamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codtipodoc</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código do tipo de documento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codfornecedor</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">O código do fornecedor.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">centrocusto</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Centro de custo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">eventofinanceiro</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Evento financeiro.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codconta</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da conta.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codmoeda</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código da moeda.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigoTipopagamento</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código do tipo de pagamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">numerodocumento</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Número do documento (ex: nota fiscal).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">nummov</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Número do movimento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">pagrec</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Tipo de lançamento. Ex: `A Receber`, `A Pagar`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">valor</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Valor do lançamento.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">dataCompetencia</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Data de competência do lançamento no formato `YYYY-MM-DD`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">dataprevisao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Data de previsão de pagamento/recebimento no formato `YYYY-MM-DD`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">datavencimento</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Data de vencimento do lançamento no formato `YYYY-MM-DD`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">boletoItau</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Indica se é boleto do Itaú. Valores permitidos: `Sim`, `Não`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">bloqueado</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Indica se o lançamento está bloqueado. Valores permitidos: `SIM`, `NÃO`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">status</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Status do lançamento. Ex: `ABERTO`.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                         </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                                <div class="code-block">
+{
+  "codigo": 2149127,
+  "codcoligada": 1,
+  "codfilial": 1,
+  "codigoUsuarioInclusao": 138,
+  "codtipodoc": 1,
+  "codfornecedor": 10005,
+  "centrocusto": 75,
+  "eventofinanceiro": 31,
+  "codconta": 1,
+  "codmoeda": 2,
+  "codigoTipopagamento": 4,	
+  "idIntegracao": "xdw7",
+  "numerodocumento": "DOC-20250726-001",
+  "nummov": "MOV-REC001",
+  "pagrec": "A Receber",	
+  "valor": 1700.75,
+  "dataCompetencia": "2025-07-01",
+  "dataprevisao": "2025-07-30",
+  "datavencimento": "2025-07-30",
+  "boletoItau": "Não",
+  "bloqueado": "NÃO",
+  "status": "ABERTO"
+}
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Resposta (200 OK)</h4>
+                                <div class="code-block">
+{
+  "mensagem": "Lançamento atualizado com sucesso!",
+  "lancamento": {
+    "codigo": 2149127,
+    "codigoClienteFornecedor": 10005,
+    "idIntegracao": "xdw7",
+    "valor": 1700.75,
+    "dataVencimento": "2025-07-30",
+    "descricao": "Venda de produto atualizada",
+    "documento": "DOC-20250726-001",
+    "dataCadastro": "2025-08-08",
+    "status": "ABERTO"
+  }
+}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-200 my-8">
+
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-delete">DELETE</span>
+                            <span class="font-mono text-slate-800 font-semibold">/lancamentos/delete/{codigoLancamento}</span>
+                        </div>
+                        <p class="text-slate-600">Exclui um lançamento pelo seu código interno. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                        <div class="code-block">
+DELETE http://localhost:8096/lancamentos/delete/2149127
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="method-tag method-delete">DELETE</span>
+                            <span class="font-mono text-slate-800 font-semibold">/lancamentos/delete/integracao/{idIntegracao}</span>
+                        </div>
+                        <p class="text-slate-600">Exclui um lançamento pelo seu ID de integração. Este endpoint requer autenticação.</p>
+                        <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição</h4>
+                        <div class="code-block">
+DELETE http://localhost:8096/lancamentos/delete/integracao/xdw7
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="baixa">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">4. Baixa de Lançamentos</h2>
+                 <p class="text-slate-600 mb-6">Este endpoint permite realizar a baixa de múltiplos lançamentos financeiros em uma única requisição, otimizando o processo de quitação.</p>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="method-tag method-post">POST</span>
+                        <span class="font-mono text-slate-800 font-semibold">/baixa/lote</span>
+                    </div>
+                    <p class="text-slate-600 mb-6">Realiza a baixa de um ou mais lançamentos financeiros em lote. Para cada item, é necessário informar o `codigo` ou `idIntegracao`. Este endpoint requer autenticação.</p>
+                    <h4 class="font-semibold text-slate-800 mb-2">Parâmetros da Requisição</h4>
+                         <div class="table-container">
+                            <table class="w-full border border-slate-200 rounded-md">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Parâmetro</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Tipo</th>
+                                        <th class="p-3 text-left text-sm font-semibold text-slate-600">Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">codigo</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Código interno do lançamento. **Obrigatório se `idIntegracao` não for fornecido.**</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">idIntegracao</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">ID de integração do lançamento. **Obrigatório se `codigo` não for fornecido.**</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">dataReceita</td>
+                                        <td class="p-3 text-sm">string</td>
+                                        <td class="p-3 text-sm">Data da baixa/receita no formato `YYYY-MM-DD`.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-mono text-sm">valorBaixa</td>
+                                        <td class="p-3 text-sm">number</td>
+                                        <td class="p-3 text-sm">Valor a ser baixado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Requisição de Baixa em Lote</h4>
+                            <div class="code-block">
+[
+  {
+    "codigo": 2149128,
+    "dataReceita": "2025-07-30",
+    "valorBaixa": 1500.75
+  },
+  {
+    "idIntegracao": "xdw7w",
+    "dataReceita": "2025-07-30",
+    "valorBaixa": 100.75
+  }
+]
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Exemplo de Resposta (200 OK)</h4>
+                            <div class="code-block">
+{
+  "sucesso": true,
+  "mensagem": "Baixa de lançamentos realizada com sucesso.",
+  "dados": [
+    {
+      "codigo": 2149128,
+      "idIntegracao": "xdw7",
+      "status": "Baixado",
+      "valorBaixa": 1500.75,
+      "dataBaixa": "2025-07-30"
+    },
+    {
+      "codigo": 2149129,
+      "idIntegracao": "xdw7w",
+      "status": "Baixado",
+      "valorBaixa": 100.75,
+      "dataBaixa": "2025-07-30"
+    }
+  ]
+}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    
+    <footer class="border-t border-slate-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-slate-500">
+            <p>S1 Tecnologia V.001.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
